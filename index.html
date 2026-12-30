@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stylish Name Maker — Unicode Text &amp; Font Generator</title>
+  <meta name="description" content="Transform your name or text into dozens of stylish Unicode fonts, gaming tags, aesthetic styles, and decorative symbols instantly." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <div>
+          <h1 class="brand-title">Stylish Name Maker</h1>
+          <p class="brand-subtitle">Instant Unicode fonts, gaming tags &amp; aesthetic symbols</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="themeToggle"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+        title="Switch theme"
+      >
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Input & Quick Actions Section -->
+    <section class="input-section card-surface" aria-label="Name input">
+      <div class="input-wrapper">
+        <label for="nameInput" class="sr-only">Type your name or text</label>
+        <input
+          type="text"
+          id="nameInput"
+          class="name-input"
+          placeholder="Type your name or text here..."
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="120"
+        />
+        <button
+          type="button"
+          id="clearBtn"
+          class="clear-btn"
+          aria-label="Clear input"
+          title="Clear text"
+          hidden
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="input-meta">
+        <div class="counts" aria-live="polite">
+          <span class="count-pill"><strong id="charCount">0</strong> characters</span>
+          <span class="count-pill"><strong id="wordCount">0</strong> words</span>
+        </div>
+
+        <div class="samples-bar">
+          <span class="samples-label">Try:</span>
+          <div class="sample-buttons" role="group" aria-label="Sample names">
+            <button type="button" class="sample-btn" data-sample="Ayan">Ayan</button>
+            <button type="button" class="sample-btn" data-sample="Zoya">Zoya</button>
+            <button type="button" class="sample-btn" data-sample="ProGamer">ProGamer</button>
+            <button type="button" class="sample-btn" data-sample="Luna">Luna</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="controls-section" aria-label="Filter and search styles">
+      <div class="category-tabs" role="tablist" aria-label="Style categories">
+        <button type="button" class="tab-pill active" role="tab" aria-selected="true" data-category="all">
+          All <span class="tab-count" id="countAll">0</span>
+        </button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-category="fancy">
+          Fancy &amp; Cursive
+        </button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-category="gaming">
+          Gaming &amp; Cool
+        </button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-category="aesthetic">
+          Aesthetic &amp; Minimal
+        </button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-category="decorated">
+          Decorated / Symbols
+        </button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-category="favorites">
+          ★ Favorites <span class="tab-count" id="countFav">0</span>
+        </button>
+      </div>
+
+      <div class="search-and-actions">
+        <div class="search-wrapper">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label for="styleSearch" class="sr-only">Search styles by name or tag</label>
+          <input
+            type="search"
+            id="styleSearch"
+            class="search-input"
+            placeholder="Search styles (e.g. crown, gothic, cyber)..."
+            autocomplete="off"
+          />
+        </div>
+        <button type="button" id="shuffleBtn" class="action-btn" title="Shuffle style order">
+          <span aria-hidden="true">⇄</span> Shuffle
+        </button>
+      </div>
+    </section>
+
+    <!-- Status Bar -->
+    <div class="results-bar">
+      <p id="resultsStatus" class="results-status" aria-live="polite"></p>
+      <span id="previewBadge" class="preview-badge">Showing preview: <strong>Stylish Name</strong></span>
+    </div>
+
+    <!-- Styles Grid -->
+    <section id="stylesGrid" class="styles-grid" aria-label="Generated stylish names">
+      <!-- Cards injected by script.js -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state card-surface" hidden>
+      <p class="empty-title">No matching styles found</p>
+      <p class="empty-subtitle">Try clearing your search or switching back to the "All" category.</p>
+      <button type="button" id="resetFiltersBtn" class="action-btn">Reset Filters</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        All styles are generated using standard <strong>Unicode characters</strong>, so they work seamlessly across
+        social media bios, chat apps, and games without needing any custom fonts installed.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
